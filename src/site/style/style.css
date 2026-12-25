@@ -113,15 +113,45 @@ li:hover {
 }
 
 .social-button {
+  position: relative;
   background-color: transparent;
   transition: transform 0.2s;
   margin: 0 auto;
 }
 
-.social-button:hover {
-  -ms-transform: scale(1.5); /* IE 9 */
-  -webkit-transform: scale(1.5); /* Safari 3-8 */
-  transform: scale(1.5);
+.social-button svg {
+  display: block;
+  transition: transform 0.2s;
+}
+
+.social-button:hover svg {
+  transform: scale(1.3);
+}
+
+.social-button::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  right: calc(100% + 16px);
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 8px 12px;
+  border: 1px solid #ff00cc;
+  border-radius: 6px;
+  background: #0a0a14;
+  color: #fff;
+  font-size: 18px;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.social-button:hover::after,
+.social-button:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
 }
 
 /* Text effect adapted from "Neon 3D Pulse" by NikhiL (MIT)
@@ -444,31 +474,46 @@ a {
 
 .project-container {
   display: flex;
-  justify-content: space-around;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 50px 40px;
+  max-width: 800px;
+  margin: 0 auto 50px;
 }
 
 .project-card {
   display: flex;
-  width: 300px;
-  height: 500px;
-  box-shadow: 1px 1px 200px rebeccapurple;
-  justify-content: center;
-  align-items: center;
+  flex-direction: column;
+  flex: 0 1 360px;
+  min-width: 0;
+  color: #0a0a14;
 }
 
-.project-icon {
-  padding: 50px;
-  background-color: transparent;
+.project-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow: 0 8px 30px rgba(10, 10, 20, 0.45);
   transition: transform 0.2s;
-  width: 200px;
-  height: 200px;
-  margin: 0 auto;
 }
 
-.project-icon:hover {
-  -ms-transform: scale(1.5); /* IE 9 */
-  -webkit-transform: scale(1.5); /* Safari 3-8 */
-  transform: scale(1.5);
+.project-card:hover img,
+.project-card:focus-visible img {
+  transform: scale(1.03);
+}
+
+.project-title {
+  margin-top: 20px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.project-note {
+  margin-top: 6px;
+  font-size: 20px;
 }
 
 .upper-container {
@@ -497,6 +542,7 @@ a {
   transform: translate(0%, -0%);
   color: #fff;
   letter-spacing: 2px;
+  margin: 0;
   padding-bottom: 40px;
 }
 
@@ -572,6 +618,10 @@ a {
 }
 
 .contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
   margin-bottom: 40px;
 }
 
@@ -586,6 +636,17 @@ a {
 
 .contact-link:hover {
   background-color: #afabff;
+}
+
+.support-link {
+  background-color: #0a0a14;
+  border-color: #ff00cc;
+  color: #fff;
+}
+
+.support-link:hover {
+  background-color: #ff00cc;
+  color: #0a0a14;
 }
 
 /* Tablets and narrow windows */
@@ -691,6 +752,13 @@ a {
   .social-button {
     margin: 0;
   }
+  .social-button::after {
+    right: auto;
+    left: 50%;
+    top: calc(100% + 12px);
+    transform: translateX(-50%);
+    font-size: 16px;
+  }
   .info_section,
   .info_section_alt {
     padding: 25px 15px;
@@ -708,7 +776,7 @@ a {
     letter-spacing: 1px;
   }
   .project-card {
-    height: 300px;
+    flex-basis: 100%;
   }
   .footer-note {
     font-size: 36px;
