@@ -25,13 +25,13 @@ section:not(.header)::before {
 }
 
 .footer-note {
-  font-weight: normal;
+  font-weight: 700;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-align: center;
-  letter-spacing: 10px;
+  letter-spacing: 4px;
   font-size: 50px;
-  font-family: 'Orbitron', sans-serif;
+  font-family: 'fino', serif;
   padding-bottom: 25px;
   background-image: -webkit-linear-gradient(90deg, #38ef00, #bf00ff);
   -webkit-background-clip: text;
@@ -129,7 +129,7 @@ li:hover {
 h1 {
   font-size: 130px;
   margin-bottom: 40px;
-  font-family: 'fino', 'Orbitron', serif;
+  font-family: 'fino', serif;
   letter-spacing: 1.5px;
   background: linear-gradient(45deg, #00ffff, #ff00cc, #3333ff);
   -webkit-background-clip: text;
@@ -279,8 +279,9 @@ h1 {
 }
 
 h2 {
-  font-size: 60px;
-  letter-spacing: 5px;
+  font-size: 72px;
+  font-family: 'fino', serif;
+  letter-spacing: 2px;
 }
 
 .welcome {
@@ -471,14 +472,14 @@ a {
 }
 
 .glitch {
-  font-size: 50px;
-  font-family: 'Raleway', sans-serif;
+  font-size: 72px;
+  font-family: 'fino', serif;
   font-weight: 700;
   text-decoration: none;
   text-transform: uppercase;
   transform: translate(0%, -0%);
   color: #fff;
-  letter-spacing: 5px;
+  letter-spacing: 2px;
   padding-bottom: 40px;
 }
 
@@ -650,7 +651,7 @@ a {
   }
   h2 {
     font-size: 36px;
-    letter-spacing: 2px;
+    letter-spacing: 1px;
     text-align: center;
   }
   .welcome {
@@ -679,14 +680,14 @@ a {
     font-size: 22px;
   }
   .glitch {
-    font-size: 34px;
-    letter-spacing: 2px;
+    font-size: 36px;
+    letter-spacing: 1px;
   }
   .project-card {
     height: 300px;
   }
   .footer-note {
-    font-size: 30px;
+    font-size: 36px;
     letter-spacing: 4px;
   }
 }
