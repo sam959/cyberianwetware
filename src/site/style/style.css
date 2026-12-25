@@ -321,6 +321,30 @@ h2 {
   letter-spacing: 30px;
 }
 
+.tagline {
+  text-wrap: balance;
+  margin: 0 20px 25px;
+  color: #e6e0ff;
+  font-size: 30px;
+  font-weight: 400;
+}
+
+.commissions-badge {
+  padding: 10px 20px;
+  border: 1px solid #ff00cc;
+  border-radius: 6px;
+  background: rgba(10, 10, 20, 0.6);
+  color: #fff;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 18px;
+}
+
+.commissions-badge:hover,
+.commissions-badge:focus-visible {
+  background: #ff00cc;
+  color: #0a0a14;
+}
+
 @keyframes rotate-gradient {
   to {
     transform: rotate(12deg);
@@ -650,7 +674,15 @@ a {
 }
 
 .contact_section h2 {
-  margin: 20px 0 40px;
+  margin: 20px 0;
+}
+
+.contact-note {
+  text-wrap: balance;
+  margin: 0 auto 35px;
+  max-width: 600px;
+  font-size: 24px;
+  font-weight: 400;
 }
 
 .contact-links {
@@ -739,8 +771,18 @@ a {
     flex-direction: column;
     align-items: center;
   }
+  /* People can't scan a code on the phone they're holding */
   .logo {
-    margin: 20px 0 0;
+    display: none;
+  }
+  .tagline {
+    font-size: 22px;
+  }
+  .commissions-badge {
+    font-size: 16px;
+  }
+  .contact-note {
+    font-size: 20px;
   }
   ul {
     width: 100%;
