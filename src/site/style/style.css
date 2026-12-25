@@ -181,17 +181,29 @@ h1 {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: threeDPulse 4s infinite ease-in-out;
+  animation:
+    titleSwing 7s infinite alternate ease-in-out,
+    titleGlow 3.5s infinite alternate ease-in-out;
 }
 
-@keyframes threeDPulse {
-  0%,
-  100% {
-    transform: rotateX(8deg) rotateY(-8deg) scale(1);
+/* Swings from one side to the other, facing front halfway */
+@keyframes titleSwing {
+  from {
+    transform: rotateX(8deg) rotateY(-8deg);
+  }
+  to {
+    transform: rotateX(-8deg) rotateY(8deg);
+  }
+}
+
+/* Biggest and brightest each time it faces front */
+@keyframes titleGlow {
+  from {
+    scale: 1;
     text-shadow: 2px 2px 4px rgba(0, 255, 255, 0.3), -2px -2px 4px rgba(255, 0, 200, 0.3);
   }
-  50% {
-    transform: rotateX(0deg) rotateY(0deg) scale(1.08);
+  to {
+    scale: 1.08;
     text-shadow: 4px 4px 10px rgba(0, 255, 255, 0.5), -4px -4px 10px rgba(255, 0, 200, 0.4);
   }
 }
