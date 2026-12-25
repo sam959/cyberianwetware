@@ -807,6 +807,41 @@ a {
   line-height: 1.4;
 }
 
+/* Link to the next project */
+.next-project {
+  background: #0a0a14;
+  text-align: center;
+}
+
+.next-project::before {
+  display: none;
+}
+
+.next-project a {
+  display: block;
+  padding: 35px 20px;
+  color: #fff;
+}
+
+.next-project a:hover,
+.next-project a:focus-visible {
+  background: #ff00cc;
+  color: #0a0a14;
+}
+
+.next-label {
+  display: block;
+  margin-bottom: 10px;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 18px;
+}
+
+.next-title {
+  font-family: 'fino', serif;
+  font-size: 36px;
+  font-weight: 700;
+}
+
 /* Tablets and narrow windows */
 @media only screen and (max-width: 1199px) {
   .header {
