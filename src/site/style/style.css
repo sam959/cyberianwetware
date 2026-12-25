@@ -30,7 +30,7 @@ section {
 .header {
   display: flex;
   flex-direction: column;
-  height: 70vh;
+  min-height: 70vh;
 
   font-weight: normal;
   font-smoothing: antialiased;
@@ -89,7 +89,7 @@ li:hover {
   justify-content: center;
   align-items: center;
   flex-direction: column;
-  margin-bottom: 200px;
+  margin-bottom: 60px;
   width: 100%;
   margin-left: 80px;
   /* set margin left equal to .social total space to put in center*/
@@ -115,9 +115,9 @@ li:hover {
 }
 
 h1 {
-  font-size: 90px;
+  font-size: 130px;
   margin-bottom: 40px;
-  font-family: 'Orbitron', sans-serif;
+  font-family: 'fino', 'Orbitron', serif;
   background-image: -webkit-linear-gradient(90deg, #38ef00, #bf00ff);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -213,8 +213,9 @@ a {
 
 .logo {
   margin: 30px;
-  height: 40px;
-  fill: #69d97f;
+  height: 80px;
+  background: #fff;
+  border-radius: 6px;
 }
 
 .subtitle-container {
@@ -446,18 +447,43 @@ a {
   align-self: center;
 }
 
+.contact_section {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.contact_section h2 {
+  margin: 20px 0 40px;
+}
+
+.contact-links {
+  margin-bottom: 40px;
+}
+
+.contact-link {
+  display: inline-block;
+  padding: 15px 25px;
+  border: 2px ridge #6161e1;
+  background-color: #c9c8cd;
+  color: #251f3a;
+  font-size: 25px;
+}
+
+.contact-link:hover {
+  background-color: #afabff;
+}
+
 /* Tablets and narrow windows */
 @media only screen and (max-width: 1199px) {
   .header {
     height: auto;
-    min-height: 70vh;
   }
   .header-content {
     margin-bottom: 60px;
     min-width: 0;
   }
   h1 {
-    font-size: 7.5vw;
+    font-size: 10vw;
   }
   .info_section,
   .insta_section {
@@ -522,7 +548,7 @@ a {
     margin-bottom: 20px;
   }
   h1 {
-    font-size: 8.5vw;
+    font-size: 12vw;
     margin-top: 30px;
   }
   h2 {
