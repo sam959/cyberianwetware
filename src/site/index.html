@@ -24,6 +24,29 @@
 <body>
 
 <section class="header">
+    <div class="gradient-bg" aria-hidden="true">
+        <svg class="noise" xmlns="http://www.w3.org/2000/svg">
+            <filter id="noiseFilterBg">
+                <feTurbulence type="fractalNoise" baseFrequency="0.6" stitchTiles="stitch"/>
+            </filter>
+            <rect width="100%" height="100%" filter="url(#noiseFilterBg)"/>
+        </svg>
+        <svg width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+            <filter id="goo">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur"/>
+                <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -8" result="goo"/>
+                <feBlend in="SourceGraphic" in2="goo"/>
+            </filter>
+        </svg>
+        <div class="gradients-container">
+            <div class="g1"></div>
+            <div class="g2"></div>
+            <div class="g3"></div>
+            <div class="g4"></div>
+            <div class="g5"></div>
+            <div class="interactive"></div>
+        </div>
+    </div>
     <nav>
         <img class="logo" src="images/linktree-qr.png" alt="QR code to my Linktree"/>
         <ul>
@@ -37,9 +60,6 @@
         <div class="header-content">
             <h1>cyberianwetware</h1>
             <div class="welcome">WELCOME</div>
-            <div class="button">cute button
-                <span class="button_tooltip">Yeah it's useless</span>
-            </div>
         </div>
         <div class="socials">
             <a href="https://www.instagram.com/cyberianwetware" target="_blank" class="social-button" id="ig">
@@ -268,7 +288,7 @@
 </footer>
 
 
-<script type="javascript" src="js/app.js"></script>
+<script src="js/app.js"></script>
 </body>
 
 </html>

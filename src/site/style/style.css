@@ -5,7 +5,18 @@ body {
 section {
   /*height: 500px; auto adjust to whatever we have in it*/
   border: ridge #4e5664;
-  background-image: -webkit-linear-gradient(92deg, #f38c02, #6c58cc);
+  position: relative;
+  isolation: isolate;
+}
+
+/* Shifting gradient on its own layer, so photos and embeds keep their colours */
+section:not(.header)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: linear-gradient(-2deg, #cc5500, #ccbb00);
+  animation: hue 30s infinite linear;
 }
 
 .footer_container {
@@ -35,12 +46,10 @@ section {
   font-weight: normal;
   font-smoothing: antialiased;
   text-align: center;
-  background-image: none;
-  background-color: #251f3a;
   font-size: 60px;
-  -webkit-animation: hue 30s infinite linear;
-  background-image: -webkit-linear-gradient(92deg, #cc5500, #ccbb00);
   color: #aa9ed7;
+  overflow: hidden;
+  background: linear-gradient(40deg, rgb(8, 10, 15), rgb(0, 17, 32));
 }
 
 nav {
@@ -93,6 +102,7 @@ li:hover {
   width: 100%;
   margin-left: 80px;
   /* set margin left equal to .social total space to put in center*/
+  perspective: 1000px;
 }
 
 .socials {
@@ -114,13 +124,158 @@ li:hover {
   transform: scale(1.5);
 }
 
+/* Text effect adapted from "Neon 3D Pulse" by NikhiL (MIT)
+   https://codepen.io/nikhil-keolan-gounden/pen/azOeqaw */
 h1 {
   font-size: 130px;
   margin-bottom: 40px;
   font-family: 'fino', 'Orbitron', serif;
-  background-image: -webkit-linear-gradient(90deg, #38ef00, #bf00ff);
+  letter-spacing: 1.5px;
+  background: linear-gradient(45deg, #00ffff, #ff00cc, #3333ff);
   -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  animation: threeDPulse 4s infinite ease-in-out;
+}
+
+@keyframes threeDPulse {
+  0%,
+  100% {
+    transform: rotateX(8deg) rotateY(-8deg) scale(1);
+    text-shadow: 2px 2px 4px rgba(0, 255, 255, 0.3), -2px -2px 4px rgba(255, 0, 200, 0.3);
+  }
+  50% {
+    transform: rotateX(0deg) rotateY(0deg) scale(1.08);
+    text-shadow: 4px 4px 10px rgba(0, 255, 255, 0.5), -4px -4px 10px rgba(255, 0, 200, 0.4);
+  }
+}
+
+/* Header background adapted from "Interactive Gradient & Glassmorphism with noise"
+   by TOMAZKI (MIT) https://codepen.io/Podgro/pen/oNOKYqr */
+.header > nav,
+.header > .header-area {
+  position: relative;
+  z-index: 1;
+}
+
+.header nav a {
+  color: #c8d4ff;
+}
+
+.gradient-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.gradient-bg svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.gradient-bg .noise {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  mix-blend-mode: soft-light;
+  opacity: 0.3;
+}
+
+.gradients-container {
+  width: 100%;
+  height: 100%;
+  filter: url(#goo) blur(40px);
+}
+
+.gradients-container div {
+  position: absolute;
+  width: 80%;
+  height: 80%;
+  top: 10%;
+  left: 10%;
+  background: radial-gradient(circle at center, rgba(var(--c), 0.8) 0, rgba(var(--c), 0) 50%) no-repeat;
+  mix-blend-mode: hard-light;
+}
+
+.gradients-container .g1 {
+  --c: 18, 113, 255;
+  animation: moveVertical 30s ease infinite;
+}
+
+.gradients-container .g2 {
+  --c: 107, 74, 255;
+  transform-origin: calc(50% - 400px);
+  animation: moveInCircle 20s reverse infinite;
+}
+
+.gradients-container .g3 {
+  --c: 100, 100, 255;
+  top: calc(10% + 200px);
+  left: calc(10% - 500px);
+  transform-origin: calc(50% + 400px);
+  animation: moveInCircle 40s linear infinite;
+}
+
+.gradients-container .g4 {
+  --c: 50, 160, 220;
+  opacity: 0.7;
+  transform-origin: calc(50% - 200px);
+  animation: moveHorizontal 40s ease infinite;
+}
+
+.gradients-container .g5 {
+  --c: 80, 47, 122;
+  width: 160%;
+  height: 160%;
+  top: -30%;
+  left: -30%;
+  transform-origin: calc(50% - 800px) calc(50% + 200px);
+  animation: moveInCircle 20s ease infinite;
+}
+
+.gradients-container .interactive {
+  --c: 140, 100, 255;
+  width: 100%;
+  height: 100%;
+  top: -50%;
+  left: -50%;
+  opacity: 0.7;
+}
+
+@keyframes moveInCircle {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes moveVertical {
+  0%,
+  100% {
+    transform: translateY(-50%);
+  }
+  50% {
+    transform: translateY(50%);
+  }
+}
+
+@keyframes moveHorizontal {
+  0%,
+  100% {
+    transform: translate(-50%, -10%);
+  }
+  50% {
+    transform: translate(50%, 10%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  h1,
+  .gradients-container div,
+  section:not(.header)::before {
+    animation: none !important;
+  }
 }
 
 h2 {
@@ -146,64 +301,6 @@ p {
 
 a {
   text-decoration: none;
-}
-
-.button {
-  display: flex;
-  font-size: 20px;
-  align-self: center;
-  background-image: none;
-  background-color: #c9c8cd;
-  text-align: center;
-  font-weight: 400;
-  padding: 10px;
-  margin-top: 20px;
-  position: relative;
-  border: 2px ridge #6161e1;
-  width: fit-content;
-  height: fit-content;
-  cursor: pointer;
-}
-
-.butt:hover {
-  background-color: blue;
-  color: white;
-}
-
-.button:hover {
-  background-color: rgba(175, 171, 255, 0.52);
-}
-
-.button:hover .button_tooltip {
-  visibility: visible;
-}
-
-.button:active {
-  background-color: rgb(67, 144, 236);
-  color: #69d97f;
-}
-
-.button .button_tooltip {
-  visibility: hidden;
-  width: 120px;
-  background: rgba(248, 248, 248, 0.45);
-  padding: 10px;
-  opacity: 0;
-  transition: opacity 1s;
-  /* Position the tooltip */
-  position: absolute;
-  z-index: 1;
-  left: 110%;
-  top: -25%;
-}
-
-.button:hover span {
-  outline: none;
-  text-decoration: none;
-  font-size: 50%;
-  border-radius: 25px;
-  color: #000;
-  opacity: 0.5;
 }
 
 .social-button {
@@ -483,7 +580,7 @@ a {
     min-width: 0;
   }
   h1 {
-    font-size: 10vw;
+    font-size: 8.5vw;
   }
   .info_section,
   .insta_section {
@@ -548,7 +645,7 @@ a {
     margin-bottom: 20px;
   }
   h1 {
-    font-size: 12vw;
+    font-size: 11vw;
     margin-top: 30px;
   }
   h2 {
@@ -560,11 +657,6 @@ a {
     font-size: 36px;
     letter-spacing: 14px;
     margin-right: -14px;
-  }
-  .button .button_tooltip {
-    left: 50%;
-    top: 110%;
-    transform: translateX(-50%);
   }
   .socials {
     flex-direction: row;
