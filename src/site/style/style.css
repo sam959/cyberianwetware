@@ -351,13 +351,13 @@ a {
     content: 'transm';
   }
   15% {
-    content: 'transmit';
+    content: 'transmis';
   }
   20% {
-    content: 'transmitti';
+    content: 'transmissi';
   }
   25% {
-    content: 'transmittion';
+    content: 'transmission';
   }
   30% {
     content: 'transmission in';
@@ -384,8 +384,29 @@ a {
 
 .info_section {
   display: flex;
-  justify-content: space-around;
-  padding: 40px;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 40px;
+  padding: 60px 40px;
+}
+
+.info_section_reverse {
+  flex-direction: row-reverse;
+}
+
+.info-text {
+  max-width: 500px;
+}
+
+.info-text h2 {
+  margin: 0 0 25px;
+}
+
+.info-text p {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.4;
 }
 
 .insta_section {
@@ -415,14 +436,10 @@ a {
   padding: 40px;
 }
 
-.headshot_container {
-  display: flex;
-  align-items: center;
-}
-
 .headshot {
-  width: 300px;
-  border-radius: 300px;
+  width: 380px;
+  height: auto;
+  border-radius: 40px;
 }
 
 .project-container {
@@ -604,8 +621,9 @@ a {
   .headshot {
     max-width: 100%;
   }
-  .info-content {
-    max-width: 100%;
+  .info-text {
+    width: 100%;
+    max-width: 600px;
     text-align: center;
   }
   /* Instagram sets a 326px minimum, too wide for very small phones */
@@ -648,6 +666,12 @@ a {
   h1 {
     font-size: 11vw;
     margin-top: 30px;
+  }
+  .info-text h2 {
+    font-size: 48px;
+  }
+  .info-text p {
+    font-size: 22px;
   }
   h2 {
     font-size: 36px;
