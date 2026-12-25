@@ -441,6 +441,7 @@ a {
 
 .insta_section {
   display: flex;
+  align-items: center;
   justify-content: space-evenly;
   padding: 40px;
 }
@@ -451,6 +452,15 @@ a {
   font-family: 'Roboto Mono', serif;
   font-size: 35px;
   font-weight: 100;
+}
+
+.insta_text p {
+  margin: 0 0 30px;
+}
+
+.insta_text .contact-link {
+  font-family: 'Roboto Condensed', sans-serif;
+  font-weight: 400;
 }
 
 .bottom-insta {
@@ -605,7 +615,12 @@ a {
 
 .counter {
   display: flex;
-  align-self: center;
+  justify-content: center;
+  padding-bottom: 25px;
+}
+
+.counter[hidden] {
+  display: none;
 }
 
 .contact_section {
