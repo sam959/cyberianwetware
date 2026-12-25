@@ -3,6 +3,7 @@
   "compatibility_date": "2026-12-25",
   "assets": { "directory": "./src/site" },
   "workers_dev": true,
+  "previews": {},
   "routes": [
     { "pattern": "cyberianwetware.com", "custom_domain": true },
     { "pattern": "www.cyberianwetware.com", "custom_domain": true }
