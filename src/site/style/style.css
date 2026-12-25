@@ -1,7 +1,21 @@
+/* Cursors are embedded so they never have to load (that made them flicker).
+   Sources: images/cursors/ */
+html {
+  --cursor-arrow: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAiklEQVR42uXXwQ2AIAwFUM6c3cuNncM5XOAbG/FAQlAs9Feb/AsHeIFAQ4hxwpFgVTQAMwgNAMsmGQ6hA2BeJcMgtIBhEHpAd4gbQDeIO4A6xC1ADeIOkLfv1+2cFnCNa205AAkvoLCAGoQeUJqwGZAWPJMqH+cB3L4trUdROwIzwOP34reAz/4ldzuQffoTp7fXAAAAAElFTkSuQmCC') 0 0, default;
+  --cursor-hand: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAgklEQVR42u3TwQnAMAgFUM85d69u3Dk6RxdIoSWlNIgkVvOFCP+Qiz4kEgmV0pLfIe8aBigD83bcWfcrbpAJmAB4gPl5wgPMYWEBEgwXwK3w27A1Tx/pjIcBWleqTRyAmFLcOwygG8JVWIAa0vsJ4wP+GgwDsILEA1QQ78FwAG1gASfr4Bpfua7cwAAAAABJRU5ErkJggg==') 10 1, pointer;
+  cursor: var(--cursor-arrow);
+}
+
+@supports (cursor: image-set(url('x.png') 1x) 0 0, default) {
+  html {
+    --cursor-arrow: image-set(url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAiklEQVR42uXXwQ2AIAwFUM6c3cuNncM5XOAbG/FAQlAs9Feb/AsHeIFAQ4hxwpFgVTQAMwgNAMsmGQ6hA2BeJcMgtIBhEHpAd4gbQDeIO4A6xC1ADeIOkLfv1+2cFnCNa205AAkvoLCAGoQeUJqwGZAWPJMqH+cB3L4trUdROwIzwOP34reAz/4ldzuQffoTp7fXAAAAAElFTkSuQmCC') 1x, url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAxklEQVR42u3ZuQ3DMAwFUNeus1c2zhyZIwvQbaTCgSDZ0fEI/E6F+ApCx7bvj/jOtloBAAAgzgIAAIC1AOL1STI9CAAAAE4B4vlOMh0IAAAAigCmAwEAAEAVwPAgAAAAaAowHAgAAAAuBegeBAAAALcCdAcCAACAWw9CpQEAAEDfHyPdDbmISAIAAIAygMIGugMBAABAFUDpBm8HyBvMktev9QAAAGg7lP4+FGuHIAAAiwFc/r4AAACApQBa3zWGLwAA+gY4ALh09/STkaFmAAAAAElFTkSuQmCC') 2x) 0 0, default;
+    --cursor-hand: image-set(url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAgklEQVR42u3TwQnAMAgFUM85d69u3Dk6RxdIoSWlNIgkVvOFCP+Qiz4kEgmV0pLfIe8aBigD83bcWfcrbpAJmAB4gPl5wgPMYWEBEgwXwK3w27A1Tx/pjIcBWleqTRyAmFLcOwygG8JVWIAa0vsJ4wP+GgwDsILEA1QQ78FwAG1gASfr4Bpfua7cwAAAAABJRU5ErkJggg==') 1x, url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAwklEQVR42u3aOw6DMBAFQNfUuVduzDlyjlyA1BApkVl/sJknvYrGOwXCWlIKZlke26+m2QMAwM0AjgNu63vf52vX6UAAAAAAAAAAAAAAAABwCmD4yxMAAABCAMODAQAAoClAFAwAAABlFx25B6zdr/NEL2MAANwMoPZLqncBAABQFiDcY3KfAwAAoChAc5DcAAAAoClAd5DWH0IAAADoC3C1gQEAADA0CAAAANr+P/BvMTHdwAAAAAgtU2sXAAAAWfkAgI5pecfMCqYAAAAASUVORK5CYII=') 2x) 10 1, pointer;
+  }
+}
+
 body {
   font-family: 'Roboto Condensed', sans-serif;
-  cursor: url('../images/cursors/arrow.png') 0 0, default;
-  cursor: image-set(url('../images/cursors/arrow.png') 1x, url('../images/cursors/arrow@2x.png') 2x) 0 0, default;
+  cursor: var(--cursor-arrow);
 }
 
 section {
@@ -358,8 +372,7 @@ p {
 
 a {
   text-decoration: none;
-  cursor: url('../images/cursors/hand.png') 10 1, pointer;
-  cursor: image-set(url('../images/cursors/hand.png') 1x, url('../images/cursors/hand@2x.png') 2x) 10 1, pointer;
+  cursor: var(--cursor-hand);
 }
 
 .social-button {
