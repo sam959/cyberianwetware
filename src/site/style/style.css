@@ -40,6 +40,18 @@ section:not(.header)::before {
   justify-content: center;
 }
 
+.image-credit {
+  margin: 0;
+  padding: 0 20px 25px;
+  text-align: center;
+  font-size: 16px;
+}
+
+.image-credit a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 .footer-note {
   font-weight: 700;
   -webkit-font-smoothing: antialiased;
@@ -1072,7 +1084,12 @@ a {
   inset: 0;
   /* Keeps the daylight layer behind the props */
   isolation: isolate;
-  background: url('../images/hero/hills.webp') 64% 100% / cover no-repeat;
+  /* The hills in front, the sky behind. To change the sky, replace
+     images/hero/sky.jpg. The 87% moves it: 0% shows the top of the photo,
+     100% the bottom */
+  background:
+    url('../images/hero/hills.webp?v=2') 64% 100% / cover no-repeat,
+    url('../images/hero/sky.jpg?v=2') 64% 87% / cover no-repeat;
 }
 
 /* Darkens the top so the menu and title stay readable over the rainbow */
@@ -1080,7 +1097,7 @@ a {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(rgba(6, 4, 30, 0.92), rgba(6, 4, 30, 0.85) 28%, rgba(12, 8, 60, 0.4) 48%, transparent 68%);
+  background: linear-gradient(rgba(6, 4, 30, 0.9), rgba(6, 4, 40, 0.7) 16%, rgba(8, 8, 70, 0.35) 30%, transparent 42%);
 }
 
 /* The mouse is a light that turns the night into day */
@@ -1124,6 +1141,43 @@ a {
   animation: angelGlow 4s infinite alternate ease-in-out;
 }
 
+/* The stairs climb out of the hills to the door hanging in the sky */
+.scene-way {
+  position: absolute;
+  left: 76%;
+  bottom: -9%;
+  height: 67%;
+  aspect-ratio: 479 / 790;
+  /* The door is at 91.5% of the stairs, so `left` is where the door hangs */
+  translate: -91.5% 0;
+}
+
+.scene .scene-stairs {
+  --depth: 6px;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  animation: none;
+}
+
+.scene .scene-door {
+  --depth: 10px;
+  left: 83.3%;
+  top: 0;
+  width: 16.5%;
+  filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.75));
+  animation: doorFloat 5s infinite alternate ease-in-out;
+}
+
+@keyframes doorFloat {
+  from {
+    translate: 0 -4%;
+  }
+  to {
+    translate: 0 -14%;
+  }
+}
+
 .scene .scene-ball {
   --depth: 34px;
   width: calc(12 * var(--unit));
@@ -1143,8 +1197,8 @@ a {
 .scene .scene-clock {
   --depth: 26px;
   width: calc(7 * var(--unit));
-  left: 75%;
-  top: 38%;
+  left: 46%;
+  top: 70%;
   animation-duration: 4s;
 }
 
@@ -1158,8 +1212,8 @@ a {
 .scene .scene-mouth {
   --depth: 40px;
   width: calc(6.5 * var(--unit));
-  left: 80%;
-  top: 60%;
+  left: 84.5%;
+  top: 63%;
   animation-duration: 7s;
 }
 
@@ -1192,7 +1246,7 @@ a {
 
 .scene .scene-exist {
   width: calc(11 * var(--unit));
-  left: 74%;
+  left: 34%;
   bottom: 4%;
 }
 
@@ -1232,11 +1286,18 @@ a {
   white-space: nowrap;
   font-size: min(9.6vw, 17.5vh, 150px);
   line-height: 1.1;
+  /* Keeps the title readable over the clouds */
+  filter: drop-shadow(0 0 2px rgba(6, 4, 50, 0.85)) drop-shadow(0 2px 9px rgba(6, 4, 60, 0.75));
+}
+
+.welcome-scene .social-button svg {
+  filter: drop-shadow(0 0 2px rgba(6, 4, 40, 0.9)) drop-shadow(0 0 6px rgba(6, 4, 40, 0.7));
 }
 
 .welcome-scene .tagline {
   max-width: 440px;
   margin: 0 0 30px;
+  text-shadow: 0 0 4px rgba(6, 4, 40, 0.9), 0 0 14px rgba(6, 4, 40, 0.8);
 }
 
 /* Short windows */
@@ -1269,6 +1330,11 @@ a {
     height: 58%;
   }
 
+  .scene-way {
+    left: 84%;
+    height: 71%;
+  }
+
   .scene .scene-ball {
     width: calc(15 * var(--unit));
     left: 34%;
@@ -1282,8 +1348,8 @@ a {
 
   .scene .scene-clock {
     width: calc(9 * var(--unit));
-    left: 80%;
-    top: 44%;
+    left: 8%;
+    top: 50%;
   }
 
   .scene .scene-castle {
@@ -1292,8 +1358,8 @@ a {
 
   .scene .scene-mouth {
     width: calc(8 * var(--unit));
-    left: 85%;
-    top: 60%;
+    left: 89%;
+    top: 67%;
   }
 
   .scene .scene-home {
@@ -1307,7 +1373,8 @@ a {
 
   .scene .scene-exist {
     width: calc(15 * var(--unit));
-    left: 72%;
+    left: 80%;
+    bottom: 2%;
   }
 }
 
@@ -1348,6 +1415,11 @@ a {
     height: 43%;
   }
 
+  .scene-way {
+    left: 82%;
+    height: 50%;
+  }
+
   .scene .scene-ball {
     width: calc(24 * var(--unit));
     left: 4%;
@@ -1356,8 +1428,8 @@ a {
 
   .scene .scene-clock {
     width: calc(15 * var(--unit));
-    left: 78%;
-    top: 53%;
+    left: 35%;
+    top: 47%;
   }
 
   .scene .scene-castle {
@@ -1371,9 +1443,9 @@ a {
   }
 
   .scene .scene-mouth {
-    width: calc(14 * var(--unit));
-    left: 81%;
-    top: 67%;
+    width: calc(12 * var(--unit));
+    left: 55%;
+    top: 47%;
   }
 
   .scene .scene-home {
@@ -1391,8 +1463,8 @@ a {
   }
 
   .scene .scene-exist {
-    width: calc(30 * var(--unit));
-    left: 62%;
+    width: calc(25 * var(--unit));
+    left: 72%;
     bottom: 2%;
   }
 }
@@ -1448,6 +1520,6 @@ a {
 
 @media (prefers-reduced-motion: reduce) {
   .scene img {
-    animation: none;
+    animation: none !important;
   }
 }

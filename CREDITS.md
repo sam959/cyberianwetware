@@ -9,4 +9,7 @@ Where the pieces used on the site come from. Add a row whenever a new piece goes
 | House | `src/site/images/hero/house.webp` | Sam, in Blender | Original | Own work | |
 | Spinning globe | `src/site/images/hero/globe-spin.webp`, `globe-still.webp` | Sam, in Blender | Original | Own work | |
 | Sandwich board | `src/site/images/hero/end.webp` | Drawn for this site | Original | Own work | |
-| Green hills | `src/site/images/hero/hills.webp` (hills only) | Made for this site, in Blender | Original | Own work | |
+| Green hills | `src/site/images/hero/hills.webp` | Made for this site, in Blender | Original | Own work | |
+| Sky | `src/site/images/hero/sky.jpg` | "Clouds" by Alan Light on Flickr, edited by Sam: colours, TV effect, cropped | https://www.flickr.com/photos/alan-light/3720817095 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/deed.en), credit at the bottom of the home page | 30 Dec 2026 |
+| Stairs | `src/site/images/hero/stairs.webp` | "Stairway to Heaven" by Petr Kratochvil on PublicDomainPictures.net, cut out and bent by Sam | https://www.publicdomainpictures.net/en/view-image.php?image=533882&picture=stairway-to-heaven | [CC0 Public Domain](https://creativecommons.org/publicdomain/zero/1.0/) | 30 Dec 2026 |
+| Angel | `src/site/images/hero/angel2.webp` | Sam, collage | Public domain pictures | Public domain | |
