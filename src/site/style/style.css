@@ -894,6 +894,11 @@ a {
   font-size: 20px;
 }
 
+.project-facts a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 .project-page {
   display: flex;
   flex-wrap: wrap;
@@ -969,6 +974,59 @@ a {
   .project-details {
     grid-template-columns: 1fr;
   }
+}
+
+/* The picture itself is blurred: the full card is only on Instagram */
+.blurred-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.blurred-card img {
+  transition: transform 0.3s;
+}
+
+.blurred-card span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(10, 10, 20, 0.35);
+  color: #fff;
+  font-family: 'fino', serif;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  text-shadow: 0 0 6px #0a0a14, 0 0 18px #ff00cc, 0 0 30px #ff00cc;
+}
+
+.blurred-card:hover img,
+.blurred-card:focus-visible img {
+  transform: scale(1.05);
+}
+
+.blurred-card:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.photo-credit {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.photo-credit a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
 }
 
 /* Link to the next project */
