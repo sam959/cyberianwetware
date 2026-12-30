@@ -1072,7 +1072,7 @@ a {
   inset: 0;
   /* Keeps the daylight layer behind the props */
   isolation: isolate;
-  background: url('../images/hero/sky.webp') 64% 100% / cover no-repeat;
+  background: url('../images/hero/hills.webp') 64% 100% / cover no-repeat;
 }
 
 /* Darkens the top so the menu and title stay readable over the rainbow */
@@ -1166,7 +1166,7 @@ a {
 /* Standing on the grass */
 .scene .scene-home,
 .scene .scene-end,
-.scene .scene-rabbit,
+.scene .scene-cow,
 .scene .scene-exist {
   --depth: 4px;
   animation: none;
@@ -1184,10 +1184,10 @@ a {
   bottom: 8%;
 }
 
-.scene .scene-rabbit {
-  width: calc(6 * var(--unit));
-  left: 27%;
-  bottom: 5%;
+.scene .scene-cow {
+  width: calc(5 * var(--unit));
+  left: 28%;
+  bottom: 19%;
 }
 
 .scene .scene-exist {
@@ -1386,7 +1386,7 @@ a {
     left: 82%;
   }
 
-  .scene .scene-rabbit {
+  .scene .scene-cow {
     display: none;
   }
 

@@ -9,3 +9,4 @@ Where the pieces used on the site come from. Add a row whenever a new piece goes
 | House | `src/site/images/hero/house.webp` | Sam, in Blender | Original | Own work | |
 | Spinning globe | `src/site/images/hero/globe-spin.webp`, `globe-still.webp` | Sam, in Blender | Original | Own work | |
 | Sandwich board | `src/site/images/hero/end.webp` | Drawn for this site | Original | Own work | |
+| Green hills | `src/site/images/hero/hills.webp` (hills only) | Made for this site, in Blender | Original | Own work | |
